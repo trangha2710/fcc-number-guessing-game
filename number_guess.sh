@@ -2,12 +2,9 @@
 #db setting
 PSQL="psql --username=freecodecamp --dbname=number_guess -t --no-align -c"
 #check username
-echo "Enter your username: "
+echo "Enter your username:"
 read USER_TO_CHECK
-if [[ ! "$USER_TO_CHECK" =~ ^[a-zA-Z0-9]{1,22}$ ]]; then
-    echo "Error: Username must be alphanumeric and max 22 characters."
-    exit 1
-fi
+
 EXISTS=$($PSQL "SELECT username FROM users WHERE username = '$USER_TO_CHECK';")
 
 if [ -z "$EXISTS" ]; then
@@ -21,10 +18,10 @@ fi
 #GUESSING GAME
 SECRET_NUMBER=$(( ( RANDOM % 1000 )  + 1 ))
 ATTEMPTS=0
-echo "Guess the secret number between 1 and 1000: "
+echo "Guess the secret number between 1 and 1000:"
 while true; do
-  ((ATTEMPTS++))
   read GUESS_NUMBER
+  ((ATTEMPTS++))
   if [[ "$GUESS_NUMBER" =~ ^[+-]?[0-9]+$ ]]; 
   then
     #if secret number is lower than that
