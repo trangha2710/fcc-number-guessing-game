@@ -9,13 +9,14 @@ if [[ ! "$USER_TO_CHECK" =~ ^[a-zA-Z0-9]{1,22}$ ]]; then
     exit 1
 fi
 EXISTS=$($PSQL "SELECT username FROM users WHERE username = '$USER_TO_CHECK';")
-GAMES_PLAYED=$($PSQL "SELECT COUNT(*) FROM gamelog WHERE username = '$USER_TO_CHECK';")
-BEST_GAME=$($PSQL "SELECT MIN(number_of_guess) FROM gamelog WHERE username = '$USER_TO_CHECK';")
-if [ -n $EXISTS ]; then
-    echo "Welcome back, $USER_TO_CHECK! You have played $GAMES_PLAYED games, and your best game took $BEST_GAME guesses."
-else
+
+if [ -z "$EXISTS" ]; then
     INSERT_RESULT=$($PSQL "INSERT INTO users(username) VALUES('$USER_TO_CHECK');")
     echo "Welcome, $USER_TO_CHECK! It looks like this is your first time here."
+else
+    GAMES_PLAYED=$($PSQL "SELECT COUNT(*) FROM gamelog WHERE username = '$USER_TO_CHECK';")
+    BEST_GAME=$($PSQL "SELECT MIN(number_of_guess) FROM gamelog WHERE username = '$USER_TO_CHECK';")
+    echo "Welcome back, $USER_TO_CHECK! You have played $GAMES_PLAYED games, and your best game took $BEST_GAME guesses."
 fi
 #GUESSING GAME
 SECRET_NUMBER=$(( ( RANDOM % 1000 )  + 1 ))
