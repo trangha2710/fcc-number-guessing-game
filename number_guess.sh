@@ -21,9 +21,9 @@ fi
 #GUESSING GAME
 SECRET_NUMBER=$(( ( RANDOM % 1000 )  + 1 ))
 ATTEMPTS=0
+echo "Guess the secret number between 1 and 1000: "
 while true; do
   ((ATTEMPTS++))
-  echo -e "\nGuess the secret number between 1 and 1000: "
   read GUESS_NUMBER
   if [[ "$GUESS_NUMBER" =~ ^[+-]?[0-9]+$ ]]; 
   then
